@@ -50,7 +50,7 @@ data/adhd/
 
 **Splits.** The five fold files are concatenated and then re-split with `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`, stratified by diagnosis at the subject level. In fold *k*, part *k* is the test set, part *k*+1 is the validation set and the other three parts are the training set (`utils.make_splits`).
 
-**Synthetic demo samples.** `data/adhd/adhd_demo10.npy` and `data/adhd/roi_matrices_demo10.npy` contain 10 **randomly generated** samples in the same format. They are not real subjects. Use them only to check that the code runs. Metrics computed on them mean nothing.
+**Synthetic demo samples.** `data/adhd/adhd_demo10.npy` and `data/adhd/roi_matrices_demo10.npy` contain 10 **randomly generated** samples in the same format. 
 
 ## Evaluate the released checkpoints
 
@@ -60,19 +60,6 @@ data/adhd/
 python eval_checkpoints.py --data_dir data/adhd   # full ADHD-200 data, 5 folds
 python eval_checkpoints.py --demo                 # installation check on the synthetic samples
 ```
-
-Each checkpoint is evaluated on the test part of its fold. On our prepared ADHD-200 data, the output is:
-
-| Fold | Acc (%) | AUC (%) | Sens (%) | Spec (%) | F1 (%) |
-|---|---|---|---|---|---|
-| 1 | 78.71 | 83.90 | 86.15 | 73.33 | 78.62 |
-| 2 | 61.29 | 70.96 | 92.19 | 39.56 | 60.42 |
-| 3 | 63.23 | 71.12 | 78.12 | 52.75 | 63.22 |
-| 4 | 62.58 | 70.00 | 90.62 | 42.86 | 62.01 |
-| 5 | 62.58 | 70.84 | 75.00 | 53.85 | 62.58 |
-| **Mean ± std** | **65.68 ± 7.32** | **73.37 ± 5.90** | **84.42 ± 7.59** | **52.47 ± 13.19** | **65.37 ± 7.48** |
-
-Predictions take the argmax over the two classes. F1 is macro-averaged.
 
 ## Train
 
